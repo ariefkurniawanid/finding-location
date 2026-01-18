@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: funding-location
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521/XEPDB1
+    username: MYAPP
+    password: password
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    database-platform: org.hibernate.dialect.OracleDialect
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        show_sql: false
+        format_sql: true
+
+server:
+  port: 9090
+  error:
+    include-message: always
+
+logging:
+  level:
+    org.springframework.web: INFO
+    org.springframework.data.repository.config: DEBUG
+    root: INFO
+    org.hibernate: ERROR
+  file:
+    name: logs/funding-location.log
+
+app:
+  config:
+    session: 1
+    apiToken: pk.7fd82f35757170d8d5ce76f9b79344c4
+  files:
+    dir: files/
+    batch:
+      limit: 300
